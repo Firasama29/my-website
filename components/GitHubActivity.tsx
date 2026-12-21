@@ -88,7 +88,7 @@ export default async function GitHubActivity() {
                     {DAY_LABELS.map((label, i) => (
                       <div
                         key={i}
-                        className="h-[10px] w-6 text-[9px] text-slate-400 dark:text-[#484f58] leading-[10px]"
+                        className="h-[10px] w-6 text-[9px] text-slate-500 dark:text-[#484f58] leading-[10px]"
                       >
                         {label}
                       </div>
@@ -101,7 +101,7 @@ export default async function GitHubActivity() {
                       {calendar.weeks.map((_, wi) => (
                         <div
                           key={wi}
-                          className="w-[10px] shrink-0 text-[9px] text-slate-400 dark:text-[#484f58] leading-[14px] overflow-visible whitespace-nowrap"
+                          className="w-[10px] shrink-0 text-[9px] text-slate-500 dark:text-[#484f58] leading-[14px] overflow-visible whitespace-nowrap"
                         >
                           {monthLabels.get(wi) ?? ""}
                         </div>
@@ -131,7 +131,7 @@ export default async function GitHubActivity() {
             </div>
 
             {/* Legend */}
-            <div className="flex items-center gap-1 mt-2 justify-end text-[10px] text-slate-400 dark:text-[#484f58]">
+            <div className="flex items-center gap-1 mt-2 justify-end text-[10px] text-slate-500 dark:text-[#484f58]">
               <span>Less</span>
               {[0, 1, 2, 3, 4].map((level) => (
                 <div
@@ -162,7 +162,7 @@ export default async function GitHubActivity() {
                       {repo.name}
                     </h3>
                     {repo.stargazers_count > 0 && (
-                      <span className="text-xs text-slate-400 shrink-0">
+                      <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                         ★ {repo.stargazers_count}
                       </span>
                     )}
@@ -172,7 +172,7 @@ export default async function GitHubActivity() {
                       {repo.description}
                     </p>
                   )}
-                  <div className="flex items-center justify-between text-xs text-slate-400 mt-auto pt-3 border-t border-slate-50 dark:border-slate-700">
+                  <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mt-auto pt-3 border-t border-slate-50 dark:border-slate-700">
                     {repo.language ? (
                       <span className="bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-400 px-2 py-0.5 rounded-full">
                         {repo.language}

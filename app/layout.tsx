@@ -59,7 +59,7 @@ export default function RootLayout({
         />
         <Navbar themeToggle={<ThemeToggle />} />
         <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
-        <footer className="border-t border-slate-100 dark:border-slate-700 py-6 text-center text-sm text-slate-400 dark:text-slate-500">
+        <footer className="border-t border-slate-100 dark:border-slate-700 py-6 text-center text-sm text-slate-500">
           © {new Date().getFullYear()} Firas Ahmed. All rights reserved.
         </footer>
       </body>

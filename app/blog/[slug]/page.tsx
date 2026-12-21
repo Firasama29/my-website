@@ -60,7 +60,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
             <h1 className="text-4xl font-bold text-slate-800 dark:text-slate-100 leading-tight mb-3">
               {post.title}
             </h1>
-            <time className="text-sm text-slate-400 dark:text-slate-500">{formatted}</time>
+            <time className="text-sm text-slate-500">{formatted}</time>
           </header>
           {showToc && (
             <details className="lg:hidden mb-8 rounded-lg border border-slate-200 dark:border-slate-700 p-4">
