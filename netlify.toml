@@ -23,6 +23,15 @@
   status = 301
   force = true
 
+# ?page=1 is just the unfiltered first page: serve /blog as-is. Without this rule the
+# generic rule below sends it to /blog/page/1, which redirects back to /blog?page=1 (loop).
+[[redirects]]
+  from = "/blog"
+  query = {page = "1"}
+  to = "/blog"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "/blog"
   query = {page = ":page"}
