@@ -4,3 +4,39 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# The blog listing used to filter/paginate via /blog?tag=…&page=…. Those states now
+# have static path URLs (/blog/filter/[tag], /blog/page/[page], …). /blog is prerendered
+# and served from the CDN, so next.config redirects never run for it; these query rules
+# run at the edge (force = true because a file exists at /blog). First match wins.
+[[redirects]]
+  from = "/blog"
+  query = {tag = ":tag", page = ":page"}
+  to = "/blog/filter/:tag/page/:page"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  query = {tag = ":tag"}
+  to = "/blog/filter/:tag"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  query = {page = ":page"}
+  to = "/blog/page/:page"
+  status = 301
+  force = true
+
+# Page 1 has a single canonical URL (the unnumbered one).
+[[redirects]]
+  from = "/blog/page/1"
+  to = "/blog"
+  status = 301
+
+[[redirects]]
+  from = "/blog/filter/:tag/page/1"
+  to = "/blog/filter/:tag"
+  status = 301
