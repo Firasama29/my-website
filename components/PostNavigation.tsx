@@ -16,7 +16,7 @@ export default function PostNavigation({ previous, next }: PostNavigationProps) 
           href={`/blog/${previous.slug}`}
           className="group flex flex-col rounded-xl border border-slate-100 dark:border-slate-700 p-4 hover:border-blue-100 dark:hover:border-blue-900/50 hover:shadow-md transition-all"
         >
-          <span className="text-sm text-slate-400 dark:text-slate-500 mb-1">← Previous</span>
+          <span className="text-sm text-slate-500 mb-1">← Previous</span>
           <span className="font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 transition-colors">
             {previous.title}
           </span>
@@ -29,7 +29,7 @@ export default function PostNavigation({ previous, next }: PostNavigationProps) 
           href={`/blog/${next.slug}`}
           className="group flex flex-col rounded-xl border border-slate-100 dark:border-slate-700 p-4 text-right hover:border-blue-100 dark:hover:border-blue-900/50 hover:shadow-md transition-all sm:col-start-2"
         >
-          <span className="text-sm text-slate-400 dark:text-slate-500 mb-1">Next →</span>
+          <span className="text-sm text-slate-500 mb-1">Next →</span>
           <span className="font-semibold text-slate-800 dark:text-slate-100 group-hover:text-blue-600 transition-colors">
             {next.title}
           </span>

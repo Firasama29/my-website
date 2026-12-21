@@ -43,7 +43,7 @@ export default function BlogCard({
         {excerpt}
       </p>
       <div className="flex items-center justify-between mt-auto pt-2">
-        <time className="text-xs text-slate-400 dark:text-slate-500">
+        <time className="text-xs text-slate-500">
           {formatted} · {readingTime} min read
         </time>
         <Link
