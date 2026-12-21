@@ -16,11 +16,8 @@ export default function BlogPagination({ currentPage, totalPages, activeTag }: B
   if (totalPages <= 1) return null;
 
   const pageHref = (page: number) => {
-    const params = new URLSearchParams();
-    if (activeTag) params.set("tag", activeTag);
-    if (page > 1) params.set("page", String(page));
-    const qs = params.toString();
-    return qs ? `/blog?${qs}` : "/blog";
+    const base = activeTag ? `/blog/filter/${activeTag}` : "/blog";
+    return page > 1 ? `${base}/page/${page}` : base;
   };
 
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
