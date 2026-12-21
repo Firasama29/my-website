@@ -11,7 +11,7 @@ export default function Contact() {
           >
             <span className="text-2xl">✉️</span>
             <div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 font-medium uppercase tracking-wide">
+              <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">
                 Email
               </p>
               <p className="text-slate-700 dark:text-slate-300 font-medium group-hover:text-blue-600 transition-colors">
@@ -27,7 +27,7 @@ export default function Contact() {
           >
             <span className="text-2xl">🐙</span>
             <div>
-              <p className="text-xs text-slate-400 dark:text-slate-500 font-medium uppercase tracking-wide">
+              <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">
                 GitHub
               </p>
               <p className="text-slate-700 dark:text-slate-300 font-medium group-hover:text-blue-600 transition-colors">

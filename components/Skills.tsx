@@ -86,7 +86,7 @@ export default function Skills() {
               className="flex flex-col sm:flex-row gap-3 sm:gap-8 py-5"
             >
               <div className="sm:w-44 sm:shrink-0 sm:pt-0.5">
-                <span className="text-xs font-semibold tracking-widest uppercase text-slate-400 dark:text-slate-500">
+                <span className="text-xs font-semibold tracking-widest uppercase text-slate-500">
                   {category}
                 </span>
               </div>
