@@ -6,7 +6,7 @@ import BlogPagination from "@/components/BlogPagination";
 // no server-only APIs (fs/async data fetching), and no next/navigation
 // context — it is a plain function that maps props to <Link>s. That makes it
 // safe to render directly in jsdom, and the pagination math (prev/next
-// disabled state, active page, query string construction) lives inline in
+// disabled state, active page, href construction) lives inline in
 // this component rather than in an extracted pure function, so rendering it
 // is the only way to exercise that logic.
 describe("BlogPagination", () => {
@@ -34,15 +34,16 @@ describe("BlogPagination", () => {
     expect(screen.getByText("Next")).toHaveAttribute("aria-disabled", "true");
   });
 
-  test("builds page links with page number and preserves the active tag in the query string", () => {
+  test("builds path-based page links under the active tag's filter route", () => {
     render(<BlogPagination currentPage={2} totalPages={3} activeTag="java" />);
-    expect(screen.getByRole("link", { name: "1" })).toHaveAttribute("href", "/blog?tag=java");
-    expect(screen.getByRole("link", { name: "3" })).toHaveAttribute("href", "/blog?tag=java&page=3");
-    expect(screen.getByRole("link", { name: "Previous" })).toHaveAttribute("href", "/blog?tag=java");
+    expect(screen.getByRole("link", { name: "1" })).toHaveAttribute("href", "/blog/filter/java");
+    expect(screen.getByRole("link", { name: "3" })).toHaveAttribute("href", "/blog/filter/java/page/3");
+    expect(screen.getByRole("link", { name: "Previous" })).toHaveAttribute("href", "/blog/filter/java");
   });
 
-  test("omits page=1 from the query string but keeps it for later pages", () => {
-    render(<BlogPagination currentPage={1} totalPages={2} />);
-    expect(screen.getByRole("link", { name: "Next" })).toHaveAttribute("href", "/blog?page=2");
+  test("links page 1 to /blog and later pages to /blog/page/N when unfiltered", () => {
+    render(<BlogPagination currentPage={2} totalPages={3} />);
+    expect(screen.getByRole("link", { name: "1" })).toHaveAttribute("href", "/blog");
+    expect(screen.getByRole("link", { name: "Next" })).toHaveAttribute("href", "/blog/page/3");
   });
 });

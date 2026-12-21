@@ -32,7 +32,7 @@ export default function BlogList({ posts, tags, tagCounts, activeTag }: BlogList
         {tags.map((tag) => (
           <Link
             key={tag}
-            href={`/blog?tag=${slugifyTag(tag)}`}
+            href={`/blog/filter/${slugifyTag(tag)}`}
             className={cn(
               tagBtnBase,
               getTagColorClasses(tag),
