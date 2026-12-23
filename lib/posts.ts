@@ -59,7 +59,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 
   const raw = fs.readFileSync(filepath, "utf8");
   const { data, content } = matter(raw);
-  const readingTime = Math.ceil(content.trim().split(/\s+/).length / 200);
+  const readingTime = computeReadingTime(content);
 
   const processed = await remark()
     .use(remarkGfm)
