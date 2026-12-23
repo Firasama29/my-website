@@ -32,9 +32,15 @@ export default function CodeBlock({ html, className }: CodeBlockProps) {
       button.className =
         "absolute top-2 right-2 text-xs font-medium px-2 py-1 rounded-md bg-blue-50 text-blue-600 hover:bg-blue-100 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-900/50 transition-colors";
 
-      const handleClick = () => {
-        navigator.clipboard?.writeText(pre.textContent ?? "");
-        button.textContent = "Copied!";
+      const handleClick = async () => {
+        let label = "Copied!";
+        try {
+          await navigator.clipboard.writeText(pre.textContent ?? "");
+        } catch {
+          // Rejected, or no clipboard API (e.g. a non-secure context).
+          label = "Copy failed";
+        }
+        button.textContent = label;
         const timeout = setTimeout(() => {
           button.textContent = "Copy";
         }, COPY_FEEDBACK_MS);
