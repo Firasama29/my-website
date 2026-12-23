@@ -10,7 +10,7 @@ export default function PostNavigation({ previous, next }: PostNavigationProps) 
   if (!previous && !next) return null;
 
   return (
-    <nav className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <nav aria-label="Post navigation" className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-4">
       {previous ? (
         <Link
           href={`/blog/${previous.slug}`}
