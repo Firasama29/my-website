@@ -4,7 +4,7 @@ date: "2025-10-03"
 tags: ["Java"]
 excerpt: "Method overloading and overriding are two forms of Polymorphism in Java. In this article we’re going to discuss each concept, their characteristics and key rule"
 ---
-![Half-open laptop lit in purple, red and orange in a dark room](../images/img.png)
+![Half-open laptop lit in purple, red and orange in a dark room](/images/blog/img.png)
 
 Method overloading and overriding are two forms of Polymorphism in Java. In this article we’re going to discuss each concept, their characteristics and key rules when working on them.
 
