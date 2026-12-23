@@ -194,7 +194,7 @@ Q: But if `Objects.equals()` belongs to the `Objects` class, why does our custom
 - As defined in the `hashcode()` method contract, when a Java class overrides the equals method, it should override the hashCode method as well.
 
 
-### Common problems of not overriding either equals() or hashcode() (check medium article - ticktick)
+### Common problems of not overriding either equals() or hashcode()
 - duplicate objects in HashSet: duplicates won't be detected.
 - contains() fails in HashSet or ArrayList even when logically equal.
 - remove() not working properly.
