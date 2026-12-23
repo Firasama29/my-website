@@ -9,7 +9,7 @@ export default function Contact() {
             href="mailto:ferasama@gmail.com"
             className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-xl px-6 py-4 shadow-sm hover:border-blue-300 hover:shadow-md transition-all group"
           >
-            <span className="text-2xl">✉️</span>
+            <span className="text-2xl" aria-hidden="true">✉️</span>
             <div>
               <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">
                 Email
@@ -25,7 +25,7 @@ export default function Contact() {
             rel="noopener noreferrer"
             className="flex items-center gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-600 rounded-xl px-6 py-4 shadow-sm hover:border-blue-300 hover:shadow-md transition-all group"
           >
-            <span className="text-2xl">🐙</span>
+            <span className="text-2xl" aria-hidden="true">🐙</span>
             <div>
               <p className="text-xs text-slate-500 font-medium uppercase tracking-wide">
                 GitHub
