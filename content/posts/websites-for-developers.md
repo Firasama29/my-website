@@ -59,6 +59,7 @@ I have compiled a list of interesting online tools and websites for developers, 
       - Compact mode: provides the option to compact the queries for a more concise look.
       - Copy to clipboard/Download: Once the query is formatted, you can either copy or download the output as an SQL script.
 
+## HTML & CSS
 1. ### [CodePen](https://codepen.io/):
    CodePen is an online code editor and social development environment for front-end developers where you can create, build, deploy and share your work for the online community. The plaform features an online code editor for writing HTML, CSS and Javscript code.
 
@@ -66,9 +67,11 @@ I have compiled a list of interesting online tools and websites for developers, 
    - This website is a platform that offers up-to-date information on web browser support for various HTML, CSS, and JavaScript features and technologies to help developers make informed decisions when implementing features in their projects.
    - You can search for specific features or browse through a list of technologies to view detailed compatibility tables.
   
+## cURL
 - ### [cURL builder](https://curlbuilder.com/):
   `cURL` is a command-line tool for transferring data using a wide range of supported protocols like `HTTP`, `HTTPS` and more. If you need a quick and straightforward tool for generating `cURL` commands then this website is perfect for you.
 
+## General
 1. ### [FREEFORMATTER.COM](https://www.freeformatter.com/):
    If you're working with different types of data such as `JSON`, `XML`, `YAML`, `SQL` and `HTML`, you may want to check out this website. It offers a wide range of tools including:
    - formatters
@@ -76,12 +79,15 @@ I have compiled a list of interesting online tools and websites for developers, 
    - minifiers
    - converters
   
+## Artificial Intelligence
 - ### [ChatGPT](https://chat.openai.com/):
    This OpenAI's chatbot gained popularity in the end of 2022 as an alternative to Google search, where you could simply ask a question and receive a response. Initially it was based on GPT-3 model. Today we have the choice between the free GPT-3.5-based chatbot or GPT-4 paid plan which includes additional tools like DALL-E and others.
 
+## Spring Boot
 - ### [Spring initializr](https://start.spring.io/):
    This is a web-based tool with a user-friendly interface that allows developers to generate a Spring boot project with the necessary dependencies and project structure.
 
+## Maven
 - ### [Maven repository](https://mvnrepository.com/):
   - Maven repository is an centralized online hub for storing and managing artifacts and dependencies to be used with Maven build tool.
   - It serves as a database offering an extensive array of libraries and plugins that can be integrated into Maven projects.
