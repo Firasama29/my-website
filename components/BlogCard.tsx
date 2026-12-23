@@ -11,6 +11,7 @@ interface BlogCardProps {
   excerpt: string;
   tags: string[];
   readingTime: number;
+  headingLevel?: "h2" | "h3";
 }
 
 export default function BlogCard({
@@ -20,6 +21,7 @@ export default function BlogCard({
   excerpt,
   tags,
   readingTime,
+  headingLevel: Heading = "h2",
 }: BlogCardProps) {
   const formatted = formatDate(date);
 
@@ -35,9 +37,9 @@ export default function BlogCard({
         ))}
       </div>
       <Link href={`/blog/${slug}`}>
-        <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 hover:text-blue-600 transition-colors leading-snug">
+        <Heading className="text-lg font-semibold text-slate-800 dark:text-slate-100 hover:text-blue-600 transition-colors leading-snug">
           {title}
-        </h2>
+        </Heading>
       </Link>
       <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed line-clamp-3">
         {excerpt}
