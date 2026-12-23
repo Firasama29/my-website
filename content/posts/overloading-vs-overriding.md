@@ -67,7 +67,7 @@ At some point later, you decide you want to reuse this method to get the square 
 
 In this case, you might simply declare another method of any name, for instance, `getSquareOfTwoDoubles()`. This will work just fine, but you can also leverage method overloading to simplify your code and make it more elegant and readable. You wouldn’t need to worry about naming conflict because as we discussed earlier, Java compiler is smart enough to figure out they’re not entirely identical.
 
-#### Overloading rules:
+### Overloading rules:
 
 - number and order of parameters must be different.
 - it’s performed in the same class.
