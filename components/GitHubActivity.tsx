@@ -40,7 +40,11 @@ export default async function GitHubActivity() {
                     </h3>
                     {repo.stargazers_count > 0 && (
                       <span className="text-xs text-slate-500 dark:text-slate-400 shrink-0">
-                        ★ {repo.stargazers_count}
+                        <span aria-hidden="true">★ </span>
+                        {repo.stargazers_count}
+                        <span className="sr-only">
+                          {repo.stargazers_count === 1 ? " star" : " stars"}
+                        </span>
                       </span>
                     )}
                   </div>

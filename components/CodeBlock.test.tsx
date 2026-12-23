@@ -33,3 +33,13 @@ describe("CodeBlock copy button", () => {
     await waitFor(() => expect(button.textContent).toBe("Copy failed"));
   });
 });
+
+describe("CodeBlock copy announcement", () => {
+  test.each([
+    ["Copied!", vi.fn().mockResolvedValue(undefined)],
+    ["Copy failed", vi.fn().mockRejectedValue(new Error("denied"))],
+  ])("announces %s in a status region", async (message, writeText) => {
+    await clickCopy({ writeText });
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe(message));
+  });
+});
