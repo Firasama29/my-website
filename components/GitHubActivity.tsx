@@ -155,7 +155,6 @@ export default async function GitHubActivity() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-xl shadow-sm p-5 flex flex-col hover:shadow-md hover:border-green-100 dark:hover:border-green-800 transition-all"
-                  aria-label={`${repo.name} repository (opens in new tab)`}
                 >
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <h3 className="font-semibold text-slate-800 dark:text-slate-100 text-sm truncate">
@@ -182,6 +181,7 @@ export default async function GitHubActivity() {
                     )}
                     <span>{formatDate(repo.pushed_at, "short")}</span>
                   </div>
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               ))}
             </div>
