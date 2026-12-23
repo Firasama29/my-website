@@ -36,6 +36,7 @@ npm audit --audit-level=critical
 
 - [ ] `npm run build` passes before merging (catches type errors and broken
   static generation)
-- [ ] No secrets needed for this site — if a future feature introduces an
-  API key (e.g. a contact form provider), add it via Netlify environment
-  variables, never commit it
+- [ ] `GITHUB_TOKEN` (used by `lib/github.ts` for GitHub REST/GraphQL calls) is
+  set via Netlify environment variables, never committed, and only read in
+  server code (never exposed to the client bundle)
+- [ ] Any new secret (e.g. a contact form provider key) follows the same rule
