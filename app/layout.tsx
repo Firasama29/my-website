@@ -58,7 +58,7 @@ export default function RootLayout({
           }}
         />
         <Navbar themeToggle={<ThemeToggle />} />
-        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:relative focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:z-40 focus-visible:after:border-2 focus-visible:after:border-blue-600">{children}</main>
         <footer className="border-t border-slate-100 dark:border-slate-700 py-6 text-center text-sm text-slate-500">
           © {new Date().getFullYear()} Firas Ahmed. All rights reserved.
         </footer>
