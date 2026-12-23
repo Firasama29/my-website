@@ -22,7 +22,7 @@ In this article, I plan to share a simple approach I took to organize my tasks a
 
 My approach comprises of the following components:
 
-- [To-do lists](#To-do-lists)
+- [To-do lists](#to-do-lists)
 - [Environment redesign](#environment-redesign)
 - [Pomodoro technique](#pomodoro-technique)
 - [Habit tracker](#habit-tracker)
