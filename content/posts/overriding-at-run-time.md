@@ -4,7 +4,7 @@ date: "2025-10-03"
 tags: ["Java"]
 excerpt: "How does Java decide which overridden method to call at runtime? A short look at Dynamic Method Dispatch and run-time polymorphism."
 ---
-![img_1.png](../images/img_1.png)
+![Two hands typing on a black keyboard in dim light](../images/img_1.png)
 <p style="text-align: center;">Photo by Stefan Heinemann on Unsplash</p>
 
 One of the most prominent features in Java that we’re familiar with as Java developers is method overriding, which is a way to achieve run-time Polymorphism. When a class extends a another, it overrides all methods in the extended class, providing its own implementation of each method. Upon running the program, the overridden version of the method in the subclass is called. How is it that the subclass method and not the original method that is executed?

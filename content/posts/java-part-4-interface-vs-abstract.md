@@ -36,7 +36,7 @@ I’ve compiled a list of questions and answers about fundamental topics in Java
 **Polymorphism:**
 - Abstract classes can achieve Polymorphism using inheritance and method overriding. Multiple classes can inherit an abstract class and each have to override its method and provide their own implementation:
 
-  ![image](https://github.com/Firasama29/my-blog/assets/67781796/6fa32933-b7a6-46ed-bed9-ddae089cb7ac)
+  ![Java code where Car and Truck extend the abstract class Vehicle and each overrides drive()](https://github.com/Firasama29/my-blog/assets/67781796/6fa32933-b7a6-46ed-bed9-ddae089cb7ac)
 
   ```java
   output:

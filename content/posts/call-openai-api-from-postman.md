@@ -23,18 +23,18 @@ Once logged in, you will be presented with two options: ChatGPT and API. Select 
 3. Obtain the request body:
   - Navigate to [Playground](https://platform.openai.com/playground) and select [Chat](https://platform.openai.com/playground?mode=chat) mode.
 
-    ![image](https://github.com/Firasama29/my-blog/assets/67781796/04772c11-0b66-491d-a955-3374e618a3a9)
+    ![OpenAI Playground in Chat mode, with the model set to gpt-3.5-turbo and the Submit and View code buttons](https://github.com/Firasama29/my-blog/assets/67781796/04772c11-0b66-491d-a955-3374e618a3a9)
 
   - Select the desired model (for instance, gpt-3.5-turbo) then type any desired query and click on 'Submit'.
   - Navigate to ‘View Code’ section and copy the displayed curl command.
 
-    ![image](https://github.com/Firasama29/my-blog/assets/67781796/3b93d404-d741-4df5-bc60-76bb1ba84ace)
+    ![View code dialog in the OpenAI Playground showing a curl command for the chat completions request, with a Copy button](https://github.com/Firasama29/my-blog/assets/67781796/3b93d404-d741-4df5-bc60-76bb1ba84ace)
 
 ## Postman setup
 1. Launch postman.
 1. Select ‘import’ and paste the curl command you copied from OpenAI website. Postman automatically parses the command and extracts information like `headers`, `request body` and `URL` as shown in examples below and populates them into their respective fields.
 
-2. ![image](https://github.com/Firasama29/my-blog/assets/67781796/817d0b8e-cd3f-4ff8-878c-d2fbcfd4ff73)
+2. ![Postman import dialog with a field for pasting a cURL command, raw text or URL](https://github.com/Firasama29/my-blog/assets/67781796/817d0b8e-cd3f-4ff8-878c-d2fbcfd4ff73)
 
    - Sample URL if you’ve chosen `gpt-3.5-turbo`:
 

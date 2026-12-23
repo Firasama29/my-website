@@ -22,13 +22,13 @@ We created an object of `Person` class using the `new` keyword followed by the c
 - The syntax is ClassName() {}
 - Can be used to create objects and initialize instance variables of a class with their default values:
 
-  ![image](https://github.com/Firasama29/my-blog/assets/67781796/c76cf80f-45ca-4e3d-b504-0b4930808b2a)
+  ![Java class MyObject with a no-args constructor; calling display() on a new object prints null + 0](https://github.com/Firasama29/my-blog/assets/67781796/c76cf80f-45ca-4e3d-b504-0b4930808b2a)
 
 2. ***Parameterized Constructor***
 - Must be defined with one or more parameters
 - Used to create objects and initialize instance variables with customized values. Let’s modify the above example to demonstrate how to create and use a parameterized constructor:
 
-- ![image](https://github.com/Firasama29/my-blog/assets/67781796/66d66a7d-d98b-4bf3-8825-5ba3bb347bb0)
+- ![Java class MyObject with a constructor taking a name and a number; calling display() prints example + 1](https://github.com/Firasama29/my-blog/assets/67781796/66d66a7d-d98b-4bf3-8825-5ba3bb347bb0)
 
 ## What are the rules for creating a Java constructor?
 There are some rules such as:
