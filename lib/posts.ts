@@ -31,7 +31,17 @@ export interface Post extends PostMeta {
   headings: Heading[];
 }
 
+// Posts cannot change during a production build, so parse them once. Not cached
+// elsewhere, so that edits keep showing up in `next dev`.
+let cachedPosts: PostMeta[] | null = null;
+
 export function getAllPosts(): PostMeta[] {
+  if (process.env.NODE_ENV !== "production") return readAllPosts();
+  cachedPosts ??= readAllPosts();
+  return [...cachedPosts];
+}
+
+function readAllPosts(): PostMeta[] {
   const files = fs.readdirSync(postsDir).filter((f) => f.endsWith(".md"));
 
   return files
