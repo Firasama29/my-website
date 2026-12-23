@@ -16,7 +16,7 @@ In this article, we’re going to demonstrate how to interact with Claude by int
 - Sign up at Anthropic’s console web Console and verify your email.
 - Once you login, you’ll be presented with the ‘Console’ which is your entry point to interact with Claude. On this page you will be presented with a list of options.
 
-  ![image](https://github.com/Firasama29/my-blog/assets/67781796/b6a3f345-2497-4a3b-81e0-c1344633664d)
+  ![Anthropic Console dashboard with options to start prompting, invite collaborators, get API keys and explore the documentation](https://github.com/Firasama29/my-blog/assets/67781796/b6a3f345-2497-4a3b-81e0-c1344633664d)
 
 ## Step 2. Generate an API key
 - From the Console, navigate to ‘Get API Keys’: API keys are essential for authenticating your API requests and you’ll need one in order to start developing with Claude. On the API keys page, you can generate, disable or delete your API keys.

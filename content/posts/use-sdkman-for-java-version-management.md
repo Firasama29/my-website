@@ -4,7 +4,7 @@ date: "2025-09-12"
 tags: ["Java"]
 excerpt: "Imagine working on one or multiple java projects on the same machine, each requiring a different Java version. Typically, you would need to manually download in"
 ---
-![kevin-ku-w7ZyuGYNpRQ-unsplash.jpg](../images/kevin-ku-w7ZyuGYNpRQ-unsplash.jpg)
+![A pair of glasses in front of a screen filled with code](../images/kevin-ku-w7ZyuGYNpRQ-unsplash.jpg)
 <p align="center">Photo by Kevin Ku on Unsplash</p>
 
 
@@ -81,7 +81,7 @@ Once you have SDKMAN! up and running, you can use it to install a new Java versi
   - Azul Zulu
 
   Here’s a peek at the very long list:
-    ![sdkmanlistjava.png](../images/sdkmanlistjava.png)
+    ![Terminal output of available Java versions, listing vendor, version, distribution and identifier](../images/sdkmanlistjava.png)
 
   Each entry has an **identifier**. This is a combination of the version and vendor, which you will use to install the desired version.<br></br>
 
