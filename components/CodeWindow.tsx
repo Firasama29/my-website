@@ -5,6 +5,18 @@ import styles from "./Hero.module.css";
 
 type SnippetDef = { lang: string; filename: string; html: string };
 
+// Declared before SNIPPETS, which calls these while the module is loading.
+const span = (className: string) => (text: string) =>
+  `<span class="${className}">${text}</span>`;
+
+const kw = span(styles.kw);
+const tp = span(styles.tp);
+const str = span(styles.str);
+const cm = span(styles.cm);
+const cls = span(styles.cls);
+const num = span(styles.num);
+const fn = span(styles.fn);
+
 const SNIPPETS: SnippetDef[] = [
   { lang: "java",   filename: "FirasAhmed.java",  html: buildJavaHtml()   },
   { lang: "python", filename: "firas_ahmed.py",   html: buildPythonHtml() },
@@ -105,12 +117,6 @@ export default function CodeWindow() {
 }
 
 function buildJavaHtml(): string {
-  const kw  = (t: string) => `<span class="${styles.kw}">${t}</span>`;
-  const tp  = (t: string) => `<span class="${styles.tp}">${t}</span>`;
-  const str = (t: string) => `<span class="${styles.str}">${t}</span>`;
-  const cls = (t: string) => `<span class="${styles.cls}">${t}</span>`;
-  const num = (t: string) => `<span class="${styles.num}">${t}</span>`;
-
   return [
     `${kw("public class")} ${cls("FirasAhmed")} {`,
     ``,
@@ -128,13 +134,6 @@ function buildJavaHtml(): string {
 }
 
 function buildPythonHtml(): string {
-  const kw  = (t: string) => `<span class="${styles.kw}">${t}</span>`;
-  const str = (t: string) => `<span class="${styles.str}">${t}</span>`;
-  const cm  = (t: string) => `<span class="${styles.cm}">${t}</span>`;
-  const cls = (t: string) => `<span class="${styles.cls}">${t}</span>`;
-  const fn  = (t: string) => `<span class="${styles.fn}">${t}</span>`;
-  const num = (t: string) => `<span class="${styles.num}">${t}</span>`;
-
   return [
     `${kw("class")} ${cls("FirasAhmed")}:`,
     ``,
@@ -154,12 +153,6 @@ function buildPythonHtml(): string {
 }
 
 function buildSqlHtml(): string {
-  const kw  = (t: string) => `<span class="${styles.kw}">${t}</span>`;
-  const tp  = (t: string) => `<span class="${styles.tp}">${t}</span>`;
-  const str = (t: string) => `<span class="${styles.str}">${t}</span>`;
-  const cm  = (t: string) => `<span class="${styles.cm}">${t}</span>`;
-  const fn  = (t: string) => `<span class="${styles.fn}">${t}</span>`;
-
   return [
     `${cm("-- Firas Ahmed")}`,
     `${kw("CREATE TABLE")} ${fn("engineer")} (`,
@@ -179,12 +172,6 @@ function buildSqlHtml(): string {
 }
 
 function buildBashHtml(): string {
-  const kw  = (t: string) => `<span class="${styles.kw}">${t}</span>`;
-  const str = (t: string) => `<span class="${styles.str}">${t}</span>`;
-  const cm  = (t: string) => `<span class="${styles.cm}">${t}</span>`;
-  const fn  = (t: string) => `<span class="${styles.fn}">${t}</span>`;
-  const num = (t: string) => `<span class="${styles.num}">${t}</span>`;
-
   return [
     `${cm("#!/usr/bin/env bash")}`,
     `${cm("# Firas Ahmed")}`,
