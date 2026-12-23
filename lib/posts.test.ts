@@ -123,3 +123,22 @@ describe("getAdjacentPosts", () => {
     expect(oldest.previous).toBeNull();
   });
 });
+
+describe("in-post anchor links", () => {
+  test("every #fragment link resolves to a heading id in the same post", async () => {
+    const broken: string[] = [];
+    for (const slug of getAllSlugs()) {
+      const { contentHtml, headings } = await getPostBySlug(slug);
+      const ids = new Set(headings.map((h) => h.id));
+      for (const [, fragment] of contentHtml.matchAll(/href="#([^"]*)"/g)) {
+        if (!ids.has(fragment)) broken.push(`${slug}#${fragment}`);
+      }
+    }
+    expect(broken).toEqual([]);
+  });
+
+  test("decodes numeric character references in heading text and ids", async () => {
+    const { headings } = await getPostBySlug("websites-for-developers");
+    expect(headings).toContainEqual({ id: "html-css", text: "HTML & CSS", level: 2 });
+  });
+});

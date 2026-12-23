@@ -108,12 +108,14 @@ function slugifyHeading(text: string): string {
 }
 
 function decodeHtmlEntities(text: string): string {
-  return text
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+  const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"' };
+  return text.replace(
+    /&(?:#x([0-9a-f]+)|#(\d+)|(amp|lt|gt|quot));/gi,
+    (_match, hex, decimal, name) =>
+      name
+        ? named[name.toLowerCase()]
+        : String.fromCodePoint(hex ? parseInt(hex, 16) : Number(decimal))
+  );
 }
 
 export function getAllSlugs(): string[] {
