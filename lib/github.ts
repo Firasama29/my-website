@@ -1,3 +1,5 @@
+export const GITHUB_USERNAME = "firasama29";
+
 export interface GitHubRepo {
   id: number;
   name: string;
