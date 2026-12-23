@@ -23,7 +23,6 @@ const TAG_CATEGORIES: Record<string, TagCategory> = {
   "Wrapper Classes": "java",
   "Type System": "java",
   Exceptions: "java",
-  Reflections: "java",
   "Memory Management": "java",
   Modules: "java",
 
@@ -44,6 +43,7 @@ const TAG_CATEGORIES: Record<string, TagCategory> = {
 
   // Career & growth
   Career: "career",
+  Reflections: "career",
   "Self Improvement": "career",
   Productivity: "career",
   Learning: "career",
