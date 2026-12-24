@@ -33,7 +33,7 @@ Unlike external modules that require installation, built-in modules come pre-ins
 - **Documentation** — comprehensive official docs maintained consistently
 - **Maintenance** — regularly updated by the Python community
 
-### Common Built-in Modules
+## Common Built-in Modules
 
 **`os` module**
 

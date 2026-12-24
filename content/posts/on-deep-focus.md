@@ -25,6 +25,6 @@ Several important insights regarding deep work have shaped my perspective:
 - **The brain gets trained by whatever it consumes.** Your focus shapes your existence.
 - **In today's noisy world, focus is a superpower.** When properly executed, it becomes extraordinarily powerful because mastering it requires patience, repetition, determination, and proper perspective — enabling faster achievement and expanded possibilities even amid busy schedules.
 
-### Final Thoughts
+## Final Thoughts
 
 Deep work and productivity have received extensive expert analysis from which we can draw valuable lessons. The challenge is not understanding why deep focus matters — it's doing the hard, unglamorous work of building the habit.

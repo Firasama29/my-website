@@ -7,7 +7,7 @@ excerpt: "A short Python script that renames image files in bulk using a consist
 
 Manually renaming a large number of files is tedious and error-prone. Python makes it easy to automate this kind of task, and it's a great exercise for developers looking to build practical scripting skills.
 
-### The Script
+## The Script
 
 The script below renames all image files in a given directory using the pattern `image_1`, `image_2`, etc., preserving each file's original extension.
 
@@ -43,7 +43,7 @@ def rename_in_bulk(input_directory):
 rename_in_bulk(input("Enter directory path: "))
 ```
 
-### How It Works
+## How It Works
 
 - `os.chdir()` navigates to the target directory
 - `os.listdir()` filters files by extension (`.png`, `.jpg`, `.jpeg`)
@@ -51,7 +51,7 @@ rename_in_bulk(input("Enter directory path: "))
 - A counter tracks the sequential number appended to each filename
 - `try-except` handles a missing directory and any unexpected errors
 
-### Running It
+## Running It
 
 Save the script as `bulk_file_rename.py` and run:
 

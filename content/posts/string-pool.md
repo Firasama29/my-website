@@ -12,7 +12,7 @@ String is one of the most widely used classes in Java. All types of programs rel
 
 As a way to optimization, Java introduced two key concepts in relation to String: **immutability** and **String pool**. In this article we’ll mainly focus on the concept of String pool and explore how Strings are created, stored and compared.
 
-### How to Create a String Object?
+## How to Create a String Object?
 
 There are two ways you can create a String object:
 
@@ -54,7 +54,7 @@ String pool helps reduce unnecessary memory consumption by reusing references fo
 
 As a best practice, we should use String literals (double quotes) rather than `new String().`It’s cleaner and much more readable and allows the JVM to optimize the code.
 
-### Comparing Strings with == vs. .equals()
+## Comparing Strings with == vs. .equals()
 
 * Simply put, the `==` operator compares references of objects to check if both point to the same object in memory.
 * `equals()` compares the values — whether the content of the two Strings is the same:
@@ -63,7 +63,7 @@ As a best practice, we should use String literals (double quotes) rather than `n
 
 Press enter or click to view image in full size
 
-### **Bonus Question:**
+## **Bonus Question:**
 
 > How many Strings are created with the following statement if the String does not already exist in the pool?  
 > `String city = new String( "Istanbul")`
