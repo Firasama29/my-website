@@ -2,7 +2,7 @@
 title: "The Most Important Skill as a Developer"
 date: "2024-02-05"
 tags: ["Developer Tips"]
-excerpt: "Contrary to popular belief, software developers don't write code for the majority of their time; instead, they dedicate 80% of their time to solving problems, s"
+excerpt: "Developers spend most of their time solving problems, not writing code. Tips for identifying, solving, testing and reviewing a solution."
 ---
 Contrary to popular belief, software developers don't write code for the majority of their time; instead, they dedicate 80% of their time to solving problems, seeking optimal ways to write code or finding the best library or framework for their projects. Coding is simply the means to apply their findings.
 

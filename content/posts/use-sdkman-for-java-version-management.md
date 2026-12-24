@@ -2,7 +2,7 @@
 title: "Managing Different Java versions with SDKMAN!"
 date: "2025-09-12"
 tags: ["Java"]
-excerpt: "Imagine working on one or multiple java projects on the same machine, each requiring a different Java version. Typically, you would need to manually download in"
+excerpt: "How to use SDKMAN! to install and switch between multiple Java versions on one machine without downloading JDKs by hand."
 ---
 ![A pair of glasses in front of a screen filled with code](/images/blog/kevin-ku-w7ZyuGYNpRQ-unsplash.jpg)
 <p align="center">Photo by Kevin Ku on Unsplash</p>
