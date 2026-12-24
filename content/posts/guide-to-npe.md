@@ -2,7 +2,7 @@
 title: "Guide to NullPointerException in Java And How to Avoid it"
 date: "2024-02-04"
 tags: ["Java"]
-excerpt: "NullPointerException (or NPE for short) is one of those dreaded exceptions that every Java developer has to face in their career. We'll discuss the exception, w"
+excerpt: "What null means in Java, why NullPointerException occurs, and the language features and best practices that help you avoid it."
 ---
 `NullPointerException` (or `NPE` for short) is one of those dreaded exceptions that every Java developer has to face in their career. We'll discuss the exception, why and when it exists and how to avoid it in detail later, but first, let's understand the concept of null in Java, which is the culprit behind `NullPointerException`.
 
