@@ -7,7 +7,7 @@ excerpt: "A practical guide to handling PDF files in Python — merging, splitti
 
 Using Python for everyday tasks is very useful. It's one of the easiest programming languages to work with, not only because of the clear, readable syntax but also because of the wide range of available libraries that you can simply import and utilize in your projects.
 
-### Merge Multiple PDF Files Into One
+## Merge Multiple PDF Files Into One
 
 Multiple PDF files can be combined into a single document — useful for organizing reports, invoices, or scanned documents. This can be done using Python's `PyPDF2` library.
 
@@ -42,7 +42,7 @@ print("pdf merged successfully!")
 
 The `append()` function adds files to the merger object and keeps them in memory until they're saved using `write()`. Calling `close()` releases resources and cleans up the merger object.
 
-### Split a PDF Into Single-Page Files
+## Split a PDF Into Single-Page Files
 
 The following script uses `PyPDF2` to load a PDF and save each page as an individual document:
 
@@ -64,7 +64,7 @@ for i in range(total_pages):
 print(f"Files split into {total_pages} pages")
 ```
 
-### Convert PDF to DOCX
+## Convert PDF to DOCX
 
 The `pdf2docx` library provides a `Converter.convert()` function for PDF-to-DOCX transformation:
 
@@ -86,7 +86,7 @@ else:
     print(f"{pdf_file} converted to {docx_file} successfully")
 ```
 
-### Convert an Image to PDF
+## Convert an Image to PDF
 
 Python's Pillow library makes it simple to convert a single image to PDF:
 
@@ -109,7 +109,7 @@ image.save(output_pdf)
 print("Image converted to PDF successfully")
 ```
 
-### Convert Multiple Images to a Single PDF
+## Convert Multiple Images to a Single PDF
 
 Combining multiple images into one multi-page PDF:
 

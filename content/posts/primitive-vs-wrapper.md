@@ -14,7 +14,7 @@ Wrapper classes are useful in situations where you need to work with objects. Fo
 
 To answer this question, let’s discuss the following use cases:
 
-### Storage:
+## Storage:
 Primitive types are assigned to the actual data, which are stored in the stack memory.
 Wrapper objects store references that point to the data. The references are stored in the heap memory.
 ```
@@ -25,11 +25,11 @@ Integer obj = Integer.valueOf(20);
 
 In the above example, the variable a directly holds the value **10** , while **obj** of type **Integer** holds the address of the value **20**.
 
-### Default values:
+## Default values:
 Primitive types are assigned with default values. For example, the default value for **int** is **0**, **boolean** is **false**, **float** and **double** is **0.0**.
 Wrappers are null by default since they are objects, which may cause **NullPointerException** if not handled with care.
 
-### Efficiency:
+## Efficiency:
 Because primitive data types hold the actual data, they are more efficient in terms of memory usage. On the other hand, using wrappers requires additional memory overhead since they are objects and they require auto-boxing or unboxing behind the scene. Let’s look at the example below:
 
 ```
@@ -40,7 +40,7 @@ Double dObj = Double.valueOf(12.5);
 
 In the above example, the output for **d** and **dObj** will be the same. But behind the scenes, two additional steps are executed: An instance of **Integer** is created and auto-boxing converts the **int** into **Integer**. Additionally, extra processing is required to store the created object in the heap memory.
 
-### Features:
+## Features:
 Wrapper classes offer additional functionalities and utility methods to work with data and perform various object-related operations. There are methods for parsing, comparison, and other data manipulation uses.
 
 ## When can we use primitive types and wrapper classes interchangeably?

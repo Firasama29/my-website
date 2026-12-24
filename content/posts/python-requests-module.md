@@ -7,13 +7,13 @@ excerpt: "An introduction to Python's popular Requests library for making HTTP r
 
 Python's Requests module serves as one of the most popular libraries for making HTTP requests. The library offers an accessible API supporting major HTTP operations including `GET`, `POST`, `PUT`, and `DELETE` without requiring developers to manage low-level networking details.
 
-### Syntax
+## Syntax
 
 ```
 requests.methodname(params)
 ```
 
-### Core Features
+## Core Features
 
 The library includes several key capabilities:
 
@@ -22,7 +22,7 @@ The library includes several key capabilities:
 - Support for sessions, timeouts, error handling, and authentication
 - Built-in JSON parsing
 
-### Examples
+## Examples
 
 **Simple GET and POST Requests:**
 

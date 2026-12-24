@@ -13,18 +13,21 @@ Imagine working on one or multiple java projects on the same machine, each requi
 SDKMAN! is a CLI tool that removes the hassle of managing multiple versions of software development kits, allowing you to effortlessly switch between them with a single command. It works on Linux, macOS, and Windows Subsystem for Linux (WSL) on Windows (but not natively on Windows).
 The name actually stands for Software Development Kit Manager. It’s not limited to Java, it’s designed primarily for JVM-related SDKs, across different categories ranging from languages to build tools and frameworks:
 
-### Languages:
+**Languages:**
+
 - Java
 - Kotlin
 - Scala
 - Groovy
 
-### build tools:
+**build tools:**
+
 - Maven
 - Gradle
 - Ant
 
-### Even frameworks like:
+**Even frameworks like:**
+
 - Spring Boot
 - Micronaut
 - Quarkus
@@ -39,7 +42,7 @@ In this article, however, we’re only going to focus on using SDKMAN! to manage
 
 <p align="center">*******</p>
 
-### Installing SDKMAN!
+## Installing SDKMAN!
 Let’s install SDKMAN!:
 
 Run the following curl in the terminal:
@@ -64,7 +67,7 @@ native: 0.7.4 (linux x86_64)
 
 <p align="center">*******</p>
 
-### Installing Java
+## Installing Java
 Once you have SDKMAN! up and running, you can use it to install a new Java version:
 
 - First, let’s pick the Java version. If you run the following command:

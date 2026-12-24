@@ -9,7 +9,7 @@ HTTP (Hypertext Transfer Protocol) is the foundation of web communication betwee
 
 HTTP is a stateless protocol, meaning each request is treated independently and the server does not remember anything about previous requests. This reduces server load and keeps the protocol simple and scalable.
 
-### Common HTTP Methods
+## Common HTTP Methods
 
 - **GET** — retrieve resources from the server (HTML, JSON, images, etc.)
 - **POST** — send data to the server, usually to create a new resource
@@ -17,7 +17,7 @@ HTTP is a stateless protocol, meaning each request is treated independently and 
 - **PATCH** — partially update an existing resource
 - **DELETE** — delete a resource from the server
 
-### HTTP Request Structure
+## HTTP Request Structure
 
 An HTTP request includes:
 
@@ -33,7 +33,7 @@ Host: example.com
 Accept: application/json
 ```
 
-### HTTP Response Structure
+## HTTP Response Structure
 
 The server returns a response including:
 
@@ -51,7 +51,7 @@ Content-Length: 38
 { "id": 1, "name": "User" }
 ```
 
-### Status Code Categories
+## Status Code Categories
 
 | Range | Meaning |
 |---|---|
@@ -61,15 +61,15 @@ Content-Length: 38
 | 4xx | Client errors (e.g., 400 Bad Request, 404 Not Found) |
 | 5xx | Server errors (e.g., 500 Internal Server Error) |
 
-### HTTPS (HTTP + TLS)
+## HTTPS (HTTP + TLS)
 
 Modern websites use HTTPS to protect sensitive data. It encrypts communication between the client and server using TLS (Transport Layer Security), preventing attackers from reading or tampering with data in transit.
 
-### Idempotent Methods
+## Idempotent Methods
 
 GET, PUT, and DELETE are idempotent — performing the same operation multiple times produces the same result. POST differs: each request may create a new resource, so repeated calls have different effects.
 
-### Testing with cURL
+## Testing with cURL
 
 You can send an HTTP request directly from the terminal:
 
