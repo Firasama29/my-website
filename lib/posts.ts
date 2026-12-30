@@ -148,8 +148,6 @@ export function getRelatedPosts(slug: string, tags: string[]): PostMeta[] {
     .map((item) => { const { score, ...p } = item; void score; return p; });
 }
 
-export { getAllTags } from "@/lib/tags";
-
 interface AdjacentPosts {
   previous: PostMeta | null;
   next: PostMeta | null;
