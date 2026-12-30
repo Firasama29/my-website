@@ -10,14 +10,7 @@ import {
   SheetTitle,
   SheetDescription,
 } from "@/components/ui/sheet";
-
-const navLinks = [
-  { href: "/#about", label: "About" },
-  { href: "/#stack", label: "My Stack" },
-  { href: "/#projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-  { href: "/#contact", label: "Contact" },
-];
+import { navLinks } from "@/lib/navLinks";
 
 export default function MobileNav() {
   return (
@@ -29,7 +22,7 @@ export default function MobileNav() {
       <SheetContent>
         <SheetTitle className="sr-only">Navigation menu</SheetTitle>
         <SheetDescription className="sr-only">
-          Links to sections of the site: About, My Stack, Projects, Blog, and Contact.
+          {`Links to sections of the site: ${new Intl.ListFormat("en").format(navLinks.map((l) => l.label))}.`}
         </SheetDescription>
         <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-6 pt-14">
           {navLinks.map(({ href, label }) => (

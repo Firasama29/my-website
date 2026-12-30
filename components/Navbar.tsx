@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MobileNav from "@/components/MobileNav";
+import { navLinks } from "@/lib/navLinks";
 import { ReactNode } from "react";
 
 export default function Navbar({ themeToggle }: { themeToggle?: ReactNode }) {
@@ -13,21 +14,11 @@ export default function Navbar({ themeToggle }: { themeToggle?: ReactNode }) {
           Firas Ahmed
         </Link>
         <div className="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
-          <Link href="/#about" className="hover:text-blue-600 transition-colors">
-            About
-          </Link>
-          <Link href="/#stack" className="hover:text-blue-600 transition-colors">
-            My Stack
-          </Link>
-          <Link href="/#projects" className="hover:text-blue-600 transition-colors">
-            Projects
-          </Link>
-          <Link href="/blog" className="hover:text-blue-600 transition-colors">
-            Blog
-          </Link>
-          <Link href="/#contact" className="hover:text-blue-600 transition-colors">
-            Contact
-          </Link>
+          {navLinks.map(({ href, label }) => (
+            <Link key={href} href={href} className="hover:text-blue-600 transition-colors">
+              {label}
+            </Link>
+          ))}
           {themeToggle}
         </div>
         <div className="flex sm:hidden items-center gap-2">
