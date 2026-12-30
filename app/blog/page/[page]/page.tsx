@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import BlogListingPage from "@/components/BlogListingPage";
 import { getAllPosts } from "@/lib/posts";
 import { getExtraPageNumbers, parseExtraPage } from "@/lib/blogListing";
+import type { Metadata } from "next";
 
 export const dynamicParams = false;
 
@@ -9,7 +10,7 @@ export async function generateStaticParams() {
   return getExtraPageNumbers(getAllPosts().length).map((page) => ({ page: String(page) }));
 }
 
-export async function generateMetadata(props: PageProps<"/blog/page/[page]">) {
+export async function generateMetadata(props: PageProps<"/blog/page/[page]">): Promise<Metadata> {
   const { page } = await props.params;
   return {
     title: `Blog - Page ${page} | Firas Ahmed`,

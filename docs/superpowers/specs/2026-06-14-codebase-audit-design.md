@@ -1,5 +1,7 @@
 # Codebase Audit Design — my-website
 
+> **Historical document (June 2026).** Kept for reference. Do not treat its findings or steps as open work; check the current code and GitHub issues.
+
 **Date:** 2026-06-14
 **Status:** Approved
 

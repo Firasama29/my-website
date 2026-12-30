@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import BlogListingPage from "@/components/BlogListingPage";
 import { getFilterPageParams, parseExtraPage } from "@/lib/blogListing";
 import { findTagBySlug } from "@/lib/tags";
+import type { Metadata } from "next";
 
 export const dynamicParams = false;
 
@@ -9,7 +10,7 @@ export async function generateStaticParams() {
   return getFilterPageParams();
 }
 
-export async function generateMetadata(props: PageProps<"/blog/filter/[tag]/page/[page]">) {
+export async function generateMetadata(props: PageProps<"/blog/filter/[tag]/page/[page]">): Promise<Metadata> {
   const { tag, page } = await props.params;
   const matchedTag = findTagBySlug(tag);
   if (!matchedTag) return {};

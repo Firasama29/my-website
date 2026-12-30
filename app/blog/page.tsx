@@ -1,6 +1,7 @@
 import BlogListingPage from "@/components/BlogListingPage";
+import type { Metadata } from "next";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Blog | Firas Ahmed",
   description: "Articles on Java, backend development, and software engineering.",
 };

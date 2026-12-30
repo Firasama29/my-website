@@ -50,7 +50,7 @@ If adding new npm packages, use `--legacy-peer-deps` only if needed. Do NOT inst
 
 ## Next.js 15 conventions (read AGENTS.md first)
 
-Always read `node_modules/next/dist/docs/` before implementing Next.js features — the API may differ from training data.
+Always check the [Next.js 15 docs](https://github.com/vercel/next.js/tree/v15.5.4/docs) before implementing Next.js features — the API may differ from training data.
 
 Key differences in Next.js 15:
 
@@ -103,17 +103,19 @@ public/       ← static assets (images, icons)
 
 The design palette — stay consistent:
 
+Dark mode is class-based (`darkMode: 'class'`), so every light colour needs its `dark:` counterpart:
+
 | Role | Classes |
 |---|---|
-| Page background | `bg-white` |
-| Primary text | `text-slate-800` |
-| Secondary/muted text | `text-slate-500`, `text-slate-400` |
+| Page background | `bg-white dark:bg-slate-900` |
+| Headings / primary text | `text-slate-800 dark:text-slate-100` |
+| Secondary/muted text | `text-slate-500 dark:text-slate-400` |
 | Accent / links | `text-blue-600`, `bg-blue-600` |
-| Tag chips | `bg-blue-50 text-blue-600` |
-| Card backgrounds | `bg-white border border-slate-100 rounded-xl shadow-sm` |
+| Tag chips | `bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400` |
+| Card backgrounds | `bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-700 rounded-xl shadow-sm` |
 | Hover interaction | `hover:shadow-md hover:border-blue-100 transition-all` |
-| Section backgrounds | alternate `bg-white` and `bg-slate-50` |
-| Max content width | `max-w-5xl mx-auto px-6` (pages), `max-w-3xl mx-auto px-6` (blog posts) |
+| Section backgrounds | alternate `bg-white dark:bg-slate-900` and `bg-slate-50 dark:bg-slate-800` |
+| Max content width | `max-w-5xl mx-auto px-6` (pages), `max-w-3xl` (blog post column) |
 
 - **Do NOT use** `@import "tailwindcss"` or `@plugin` (that's Tailwind v4 syntax). Use `@tailwind base/components/utilities` in `globals.css`.
 - **Do NOT add** a `tailwind.config.js` — the config is `tailwind.config.ts`.
@@ -158,8 +160,6 @@ Do not add database or network calls here — this is a static site; all data co
 
 ## What does NOT exist yet (planned future work)
 
-- Blog images (articles referencing GitHub-hosted images will have broken image links until images are copied to `public/` and paths updated)
 - LinkedIn link in Contact section
 - **Dedicated About section** — fuller bio beyond the hero tagline; include photo, background story, what drives you (2-3 paragraphs)
 - **Resume / CV download** — a downloadable PDF linked from the hero or nav
-- **CI/CD pipeline** — GitHub Actions workflow that runs `npm run build` on every PR to catch build failures before merge

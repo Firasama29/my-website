@@ -7,10 +7,6 @@ import remarkHtml from "remark-html";
 
 const postsDir = path.join(process.cwd(), "content/posts");
 
-function computeReadingTime(content: string): number {
-  return Math.ceil(content.trim().split(/\s+/).length / 200);
-}
-
 export interface PostMeta {
   slug: string;
   title: string;
@@ -35,6 +31,22 @@ export interface Post extends PostMeta {
 // elsewhere, so that edits keep showing up in `next dev`.
 let cachedPosts: PostMeta[] | null = null;
 
+function parsePost(slug: string, raw: string): { meta: PostMeta; content: string } {
+  const { data, content } = matter(raw);
+
+  return {
+    meta: {
+      slug,
+      title: data.title ?? slug,
+      date: data.date ?? "2024-01-01",
+      excerpt: data.excerpt ?? "",
+      tags: data.tags ?? [],
+      readingTime: Math.ceil(content.trim().split(/\s+/).length / 200),
+    },
+    content,
+  };
+}
+
 export function getAllPosts(): PostMeta[] {
   if (process.env.NODE_ENV !== "production") return readAllPosts();
   cachedPosts ??= readAllPosts();
@@ -48,17 +60,7 @@ function readAllPosts(): PostMeta[] {
     .map((filename) => {
       const slug = filename.replace(/\.md$/, "");
       const raw = fs.readFileSync(path.join(postsDir, filename), "utf8");
-      const { data, content } = matter(raw);
-      const readingTime = computeReadingTime(content);
-
-      return {
-        slug,
-        title: data.title ?? slug,
-        date: data.date ?? "2024-01-01",
-        excerpt: data.excerpt ?? "",
-        tags: data.tags ?? [],
-        readingTime,
-      };
+      return parsePost(slug, raw).meta;
     })
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
@@ -68,8 +70,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   if (!fs.existsSync(filepath)) return null;
 
   const raw = fs.readFileSync(filepath, "utf8");
-  const { data, content } = matter(raw);
-  const readingTime = computeReadingTime(content);
+  const { meta, content } = parsePost(slug, raw);
 
   const processed = await remark()
     .use(remarkGfm)
@@ -79,12 +80,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   const { html: contentHtml, headings } = addHeadingIds(processed.toString());
 
   return {
-    slug,
-    title: data.title ?? slug,
-    date: data.date ?? "2024-01-01",
-    excerpt: data.excerpt ?? "",
-    tags: data.tags ?? [],
-    readingTime,
+    ...meta,
     contentHtml,
     headings,
   };
@@ -136,19 +132,13 @@ export function getAllSlugs(): string[] {
 }
 
 export function getRelatedPosts(slug: string, tags: string[]): PostMeta[] {
-  return getAllPosts()
-    .filter((p) => p.slug !== slug)
-    .map((p) => ({
-      ...p,
-      score: p.tags.filter((t) => tags.includes(t)).length,
-    }))
-    .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-    .map((item) => { const { score, ...p } = item; void score; return p; });
-}
+  const sharedTags = (post: PostMeta) => post.tags.filter((t) => tags.includes(t)).length;
 
-export { getAllTags } from "@/lib/tags";
+  return getAllPosts()
+    .filter((p) => p.slug !== slug && sharedTags(p) > 0)
+    .sort((a, b) => sharedTags(b) - sharedTags(a))
+    .slice(0, 3);
+}
 
 interface AdjacentPosts {
   previous: PostMeta | null;

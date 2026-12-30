@@ -53,7 +53,7 @@ const TAG_CATEGORIES: Record<string, TagCategory> = {
   Tech: "career",
 };
 
-const LIGHT_COLORS: Record<TagCategory, string> = {
+const CATEGORY_COLORS: Record<TagCategory, string> = {
   java: "bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400",
   python: "bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400",
   ai: "bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400",
@@ -61,11 +61,11 @@ const LIGHT_COLORS: Record<TagCategory, string> = {
   career: "bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400",
 };
 
-const DEFAULT_LIGHT = "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300";
+const DEFAULT_COLOR = "bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300";
 
 export function getTagColorClasses(tag: string): string {
   const category = TAG_CATEGORIES[tag];
-  return category ? LIGHT_COLORS[category] : DEFAULT_LIGHT;
+  return category ? CATEGORY_COLORS[category] : DEFAULT_COLOR;
 }
 
 export function findTagBySlug(slug: string): string | undefined {

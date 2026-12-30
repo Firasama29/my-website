@@ -8,6 +8,7 @@ import CodeBlock from "@/components/CodeBlock";
 import PostNavigation from "@/components/PostNavigation";
 import { Badge } from "@/components/ui/badge";
 import { cn, formatDate } from "@/lib/utils";
+import type { Metadata } from "next";
 
 const MIN_HEADINGS_FOR_TOC = 3;
 
@@ -15,7 +16,7 @@ export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata(props: PageProps<"/blog/[slug]">) {
+export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const post = await getPostBySlug(slug);
   if (!post) return {};

@@ -1,4 +1,6 @@
 # Codebase Audit Findings — my-website
+
+> **Historical document (June 2026).** Kept for reference. Do not treat its findings or steps as open work; check the current code and GitHub issues.
 **Date:** 2026-06-15
 **Audited:** `app/`, `components/`, `lib/` — 32 files, ~1,839 lines
 **Branch:** feature/codebase-audit

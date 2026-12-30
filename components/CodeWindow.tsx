@@ -86,7 +86,7 @@ export default function CodeWindow() {
   const { filename, html } = SNIPPETS[index];
   const fade: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transition: "opacity 300ms ease",
+    transition: `opacity ${FADE_DURATION_MS}ms ease`,
   };
 
   return (
