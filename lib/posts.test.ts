@@ -93,6 +93,16 @@ describe("getRelatedPosts", () => {
     }
   });
 
+  test("ranks by shared tag count, then keeps newest-first order for ties", () => {
+    const tags = ["Java", "OOP"];
+    const score = (postTags: string[]) => postTags.filter((t) => tags.includes(t)).length;
+    const expected = getAllPosts()
+      .filter((p) => p.slug !== "java-part-1-type-casting" && score(p.tags) > 0)
+      .sort((a, b) => score(b.tags) - score(a.tags) || b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+      .slice(0, 3);
+    expect(getRelatedPosts("java-part-1-type-casting", tags)).toEqual(expected);
+  });
+
   test("returns an empty array when no other post shares a tag", () => {
     expect(getRelatedPosts("java-part-1-type-casting", ["ZZZ-nonexistent-tag"])).toEqual([]);
   });
