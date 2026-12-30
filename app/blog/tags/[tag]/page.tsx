@@ -5,12 +5,13 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
 export async function generateStaticParams() {
   return getAllTags().map((tag) => ({ tag: slugifyTag(tag) }));
 }
 
-export async function generateMetadata(props: PageProps<"/blog/tags/[tag]">) {
+export async function generateMetadata(props: PageProps<"/blog/tags/[tag]">): Promise<Metadata> {
   const { tag } = await props.params;
   const matchedTag = findTagBySlug(tag);
   if (!matchedTag) return {};
