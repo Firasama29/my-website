@@ -30,7 +30,7 @@ export async function getRecentRepos(): Promise<GitHubRepo[]> {
     if (token) headers.Authorization = `Bearer ${token}`;
 
     const res = await fetch(
-      "https://api.github.com/users/firasama29/repos?sort=pushed&per_page=6&type=public",
+      `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&per_page=6&type=public`,
       { headers, next: { revalidate: 3600 } }
     );
 
@@ -48,7 +48,7 @@ export async function getContributionCalendar(): Promise<GitHubCalendar | null> 
     if (!token) return null;
 
     const query = `{
-      user(login: "firasama29") {
+      user(login: "${GITHUB_USERNAME}") {
         contributionsCollection {
           contributionCalendar {
             totalContributions
