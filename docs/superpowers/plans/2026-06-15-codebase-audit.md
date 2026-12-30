@@ -1,5 +1,7 @@
 # Codebase Audit Implementation Plan
 
+> **Historical document (June 2026).** Kept for reference. Do not treat its findings or steps as open work; check the current code and GitHub issues.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Run a full read-only audit of `my-website` (app/, components/, lib/) — baseline build/lint + two parallel review agents — and produce a consolidated findings report committed on a feature branch PR for triage.
