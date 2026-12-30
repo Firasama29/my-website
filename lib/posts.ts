@@ -136,16 +136,12 @@ export function getAllSlugs(): string[] {
 }
 
 export function getRelatedPosts(slug: string, tags: string[]): PostMeta[] {
+  const sharedTags = (post: PostMeta) => post.tags.filter((t) => tags.includes(t)).length;
+
   return getAllPosts()
-    .filter((p) => p.slug !== slug)
-    .map((p) => ({
-      ...p,
-      score: p.tags.filter((t) => tags.includes(t)).length,
-    }))
-    .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-    .map((item) => { const { score, ...p } = item; void score; return p; });
+    .filter((p) => p.slug !== slug && sharedTags(p) > 0)
+    .sort((a, b) => sharedTags(b) - sharedTags(a))
+    .slice(0, 3);
 }
 
 interface AdjacentPosts {
