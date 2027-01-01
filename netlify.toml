@@ -49,3 +49,9 @@
   from = "/blog/filter/:tag/page/1"
   to = "/blog/filter/:tag"
   status = 301
+
+# Tag pages moved from /blog/tags/[tag] to /blog/filter/[tag].
+[[redirects]]
+  from = "/blog/tags/:tag"
+  to = "/blog/filter/:tag"
+  status = 301

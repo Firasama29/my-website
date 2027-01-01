@@ -26,6 +26,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  async redirects() {
+    // Tag pages moved to /blog/filter/[tag]; keep old links and search results working.
+    return [{ source: "/blog/tags/:tag", destination: "/blog/filter/:tag", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

@@ -29,7 +29,7 @@ export default function BlogCard({
     <Card className="p-6 hover:shadow-md hover:border-blue-100 transition-all flex flex-col gap-3">
       <div className="flex items-center gap-2 flex-wrap">
         {tags.slice(0, 3).map((tag) => (
-          <Link key={tag} href={`/blog/tags/${slugifyTag(tag)}`}>
+          <Link key={tag} href={`/blog/filter/${slugifyTag(tag)}`}>
             <Badge className={cn(getTagColorClasses(tag), "hover:brightness-95 dark:hover:brightness-110 transition")}>
               {tag}
             </Badge>
