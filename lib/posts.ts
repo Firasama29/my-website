@@ -31,20 +31,59 @@ export interface Post extends PostMeta {
 // elsewhere, so that edits keep showing up in `next dev`.
 let cachedPosts: PostMeta[] | null = null;
 
-function parsePost(slug: string, raw: string): { meta: PostMeta; content: string } {
-  const { data, content } = matter(raw);
+/** Parses one post, throwing an error that names the file if its frontmatter is invalid. */
+export function parsePost(slug: string, raw: string): { meta: PostMeta; content: string } {
+  const fail = (problem: string): never => {
+    throw new Error(`Invalid frontmatter in content/posts/${slug}.md: ${problem}`);
+  };
+
+  const parseFrontmatter = () => {
+    try {
+      return matter(raw);
+    } catch (error) {
+      return fail(error instanceof Error ? error.message : String(error));
+    }
+  };
+  const { data, content } = parseFrontmatter();
+
+  const requireText = (field: "title" | "excerpt"): string => {
+    const value: unknown = data[field];
+    return typeof value === "string" && value.trim() ? value : fail(`"${field}" must be non-empty text`);
+  };
+
+  // YAML turns an unquoted date into a Date object.
+  const date: unknown = isValidDate(data.date) ? data.date.toISOString().slice(0, 10) : data.date;
+  if (typeof date !== "string" || !isCalendarDate(date)) {
+    return fail('"date" must be a real date written as "YYYY-MM-DD"');
+  }
+
+  const tags: unknown = data.tags ?? [];
+  if (!Array.isArray(tags) || !tags.every((tag) => typeof tag === "string")) {
+    return fail('"tags" must be a list of text values, e.g. ["Java", "OOP"]');
+  }
 
   return {
     meta: {
       slug,
-      title: data.title ?? slug,
-      date: data.date ?? "2024-01-01",
-      excerpt: data.excerpt ?? "",
-      tags: data.tags ?? [],
+      title: requireText("title"),
+      date,
+      excerpt: requireText("excerpt"),
+      tags,
       readingTime: Math.ceil(content.trim().split(/\s+/).length / 200),
     },
     content,
   };
+}
+
+function isValidDate(value: unknown): value is Date {
+  return value instanceof Date && !Number.isNaN(value.getTime());
+}
+
+/** True only for YYYY-MM-DD strings naming a day that exists (so not 2026-02-30). */
+function isCalendarDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return isValidDate(parsed) && parsed.toISOString().startsWith(value);
 }
 
 export function getAllPosts(): PostMeta[] {
