@@ -7,6 +7,7 @@ import {
   getPostBySlug,
   getRelatedPosts,
   getAdjacentPosts,
+  parsePost,
 } from "@/lib/posts";
 
 // These tests read the real content/posts directory checked into the repo
@@ -51,6 +52,59 @@ describe("getAllPosts", () => {
     expect(post).toBeDefined();
     expect(post?.title).toBe("Guide to NullPointerException in Java And How to Avoid it");
     expect(post?.tags).toEqual(["Java"]);
+  });
+});
+
+describe("parsePost frontmatter validation", () => {
+  const valid = {
+    title: '"A title"',
+    date: '"2026-01-01"',
+    tags: '["Java", "OOP"]',
+    excerpt: '"A summary."',
+  };
+  const parse = (overrides: Partial<Record<keyof typeof valid, string | null>> = {}) => {
+    const lines = Object.entries({ ...valid, ...overrides })
+      .filter(([, value]) => value !== null)
+      .map(([key, value]) => `${key}: ${value}`);
+    return parsePost("my-post", `---\n${lines.join("\n")}\n---\nBody text`).meta;
+  };
+
+  test("accepts valid frontmatter", () => {
+    expect(parse()).toEqual({
+      slug: "my-post",
+      title: "A title",
+      date: "2026-01-01",
+      tags: ["Java", "OOP"],
+      excerpt: "A summary.",
+      readingTime: 1,
+    });
+  });
+
+  test("normalizes an unquoted date to a YYYY-MM-DD string", () => {
+    expect(parse({ date: "2026-01-01" }).date).toBe("2026-01-01");
+  });
+
+  test("treats missing tags as an empty list", () => {
+    expect(parse({ tags: null }).tags).toEqual([]);
+  });
+
+  test.each([
+    ["title", null],
+    ["title", '""'],
+    ["excerpt", null],
+    ["date", null],
+    ["date", '"1 January 2026"'],
+    ["date", '"2026-02-30"'],
+    ["tags", "Java"],
+    ["tags", "[1, 2]"],
+  ] as const)("rejects %s: %s, naming the file and the field", (field, value) => {
+    expect(() => parse({ [field]: value })).toThrow(
+      new RegExp(`content/posts/my-post\\.md: "${field}"`)
+    );
+  });
+
+  test("names the file when the YAML itself cannot be parsed", () => {
+    expect(() => parse({ title: '"unclosed' })).toThrow(/content\/posts\/my-post\.md/);
   });
 });
 
