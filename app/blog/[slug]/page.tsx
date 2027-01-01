@@ -51,7 +51,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
           <header className="mb-10">
             <div className="flex flex-wrap gap-2 mb-4">
               {post.tags.map((tag) => (
-                <Link key={tag} href={`/blog/tags/${slugifyTag(tag)}`}>
+                <Link key={tag} href={`/blog/filter/${slugifyTag(tag)}`}>
                   <Badge className={cn(getTagColorClasses(tag), "hover:brightness-95 dark:hover:brightness-110 transition")}>
                     {tag}
                   </Badge>
