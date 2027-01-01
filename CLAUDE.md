@@ -37,12 +37,14 @@ npm run build   # production build — run this to verify before committing
 
 | Package | Version | Why it matters |
 |---|---|---|
-| Next.js | 15.x | NOT 16 — Node 19 can't run Next.js 16 (requires Node 20+) |
-| Tailwind CSS | **v3** | NOT v4 — v4's `@tailwindcss/oxide` Rust binary has no Node 19 build |
+| Next.js | 15.x | NOT 16 — a major upgrade that needs its own migration |
+| Tailwind CSS | **v3** | NOT v4 — different config and syntax, needs its own migration |
 | React | 19.x | |
-| Node.js | 19.8.1 (at `/home/firas/node_modules/node/bin/node`) | |
+| Node.js | 24.x, at least 24.15 (at `/home/firas/node_modules/node/bin/node`) | Set in `.nvmrc`, which CI and Netlify also read. jsdom needs 24.15+ |
 
-**Never upgrade Tailwind to v4 or Next.js to 16** without first upgrading Node to 20+.
+**Never upgrade Tailwind to v4 or Next.js to 16** as part of other work. Node no longer blocks either, but each is a separate migration.
+
+The `overrides` in `package.json` replace vulnerable `postcss` and `postcss-selector-parser` versions that Next.js 15 and `@tailwindcss/typography` pin. Remove each one once its parent ships a patched version.
 
 If adding new npm packages, use `--legacy-peer-deps` only if needed. Do NOT install `@netlify/plugin-nextjs` locally — it conflicts with `/home/firas/node_modules`; it only runs during Netlify's cloud build.
 

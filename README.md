@@ -12,7 +12,7 @@ npm run lint
 npm run build   # production build
 ```
 
-CI runs on Node 19, which rules out Next.js 16 and Tailwind v4 (see `CLAUDE.md`).
+Local development, CI and Netlify all use the Node version in `.nvmrc` (see `CLAUDE.md`).
 
 Set `GITHUB_TOKEN` to show the contribution calendar. The rest of the site builds without it.
 
